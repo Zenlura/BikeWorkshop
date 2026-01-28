@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leihräder Verwaltung</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 30px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .header-left h1 { 
+            color: #333; 
+            font-size: 2.5em; 
+            margin-bottom: 10px; 
+        }
+        
+        .header-left p { 
+            color: #666; 
+        }
+        
+        .btn { 
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+            font-size: 0.95em; 
+        }
+        
+        .btn-primary { 
+            background: #667eea; 
+            color: white; 
+        }
+        
+        .btn-primary:hover { 
+            background: #5568d3; 
+        }
+        
+        .btn-secondary { 
+            background: #f0f0f0; 
+            color: #333; 
+            margin-right: 10px; 
+        }
+        
+        .btn-secondary:hover { 
+            background: #e0e0e0; 
+        }
+        
+        .calendar-section { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 30px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        
+        .calendar-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px; 
+        }
+        
+        .calendar-title { 
+            font-size: 1.8em; 
+            font-weight: bold; 
+            color: #333; 
+        }
+        
+        .calendar-nav { 
+            display: flex; 
+            gap: 15px; 
+            align-items: center; 
+        }
+        
+        .calendar-nav button { 
+            padding: 8px 16px; 
+            background: #f0f0f0; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        
+        .calendar-nav button:hover { 
+            background: #e0e0e0; 
+        }
+        
+        .calendar-grid { 
+            display: grid; 
+            grid-template-columns: repeat(7, 1fr); 
+            gap: 10px; 
+        }
+        
+        .calendar-day-header { 
+            text-align: center; 
+            font-weight: bold; 
+            color: #667eea; 
+            padding: 10px; 
+            background: #f8f9fa; 
+            border-radius: 8px; 
+        }
+        
+        .calendar-day { 
+            aspect-ratio: 1; 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            padding: 10px; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+            position: relative; 
+        }
+        
+        .calendar-day:hover { 
+            border-color: #667eea; 
+            transform: translateY(-2px); 
+        }
+        
+        .calendar-day-number { 
+            font-weight: bold; 
+            color: #333; 
+            margin-bottom: 5px; 
+        }
+        
+        .calendar-day.other-month { 
+            opacity: 0.3; 
+        }
+        
+        .calendar-day.today { 
+            border-color: #667eea; 
+            background: #f0f0ff; 
+        }
+        
+        .calendar-booking { 
+            background: #667eea; 
+            color: white; 
+            font-size: 0.75em; 
+            padding: 3px 6px; 
+            border-radius: 4px; 
+            margin-top: 5px; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+        }
+        
+        .leihraeder-list { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        
+        .list-title { 
+            font-size: 1.8em; 
+            font-weight: bold; 
+            color: #333; 
+            margin-bottom: 20px; 
+            padding-bottom: 15px; 
+            border-bottom: 2px solid #eee; 
+        }
+        
+        .leihrad-item { 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            transition: all 0.2s; 
+        }
+        
+        .leihrad-item:hover { 
+            border-color: #667eea; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+        }
+        
+        .leihrad-info h3 { 
+            color: #333; 
+            margin-bottom: 8px; 
+        }
+        
+        .leihrad-dates { 
+            color: #666; 
+            font-size: 0.95em; 
+        }
+        
+        .leihrad-status { 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            font-size: 0.9em; 
+        }
+        
+        .status-active { 
+            background: #ffd; 
+            color: #880; 
+        }
+        
+        .status-upcoming { 
+            background: #e3f2fd; 
+            color: #1976d2; 
+        }
+        
+        .status-past { 
+            background: #f0f0f0; 
+            color: #999; 
+        }
+        
+        .placeholder { 
+            text-align: center; 
+            padding: 60px 20px; 
+            color: #999; 
+        }
+        
+        .placeholder-icon { 
+            font-size: 5em; 
+            margin-bottom: 20px; 
+        }
+        
+        .placeholder h2 { 
+            color: #666; 
+            margin-bottom: 15px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1>🚲 Leihräder Verwaltung</h1>
+                <p>Buchungs-Kalender und Übersicht</p>
+            </div>
+            <div>
+                <button class="btn btn-secondary" onclick="window.location.href='index.html'">← Zurück</button>
+                <button class="btn btn-primary" onclick="alert('Buchung hinzufügen - Feature kommt bald!')">+ Neue Buchung</button>
+            </div>
+        </div>
+
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <div class="calendar-title" id="calendar-title">Januar 2026</div>
+                <div class="calendar-nav">
+                    <button onclick="previousMonth()">◀ Vorheriger</button>
+                    <button onclick="currentMonth()">Heute</button>
+                    <button onclick="nextMonth()">Nächster ▶</button>
+                </div>
+            </div>
+            
+            <div class="calendar-grid">
+                <div class="calendar-day-header">Mo</div>
+                <div class="calendar-day-header">Di</div>
+                <div class="calendar-day-header">Mi</div>
+                <div class="calendar-day-header">Do</div>
+                <div class="calendar-day-header">Fr</div>
+                <div class="calendar-day-header">Sa</div>
+                <div class="calendar-day-header">So</div>
+                <!-- Kalender wird per JavaScript gefüllt -->
+                <div id="calendar-days"></div>
+            </div>
+        </div>
+
+        <div class="leihraeder-list">
+            <div class="list-title">📋 Aktuelle und kommende Buchungen</div>
+            <div id="bookings-list">
+                <div class="placeholder">
+                    <div class="placeholder-icon">🚲</div>
+                    <h2>Modul in Entwicklung</h2>
+                    <p>Die Leihräder-Verwaltung mit Kalender-Integration wird bald verfügbar sein.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Features: Buchungskalender, Verfügbarkeitscheck, Kunden-Zuordnung</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Monatsnamen
+            const monthNames = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 
+                                'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+            
+            document.getElementById('calendar-title').textContent = `${monthNames[month]} ${year}`;
+            
+            // Kalender-Tage rendern (vereinfachte Version)
+            const daysContainer = document.getElementById('calendar-days');
+            daysContainer.innerHTML = '';
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            
+            // Auffüllen mit leeren Tagen
+            const startDay = firstDay === 0 ? 6 : firstDay - 1; // Montag = 0
+            for (let i = 0; i < startDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day other-month';
+                daysContainer.appendChild(emptyDay);
+            }
+            
+            // Tage des Monats
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                
+                // Heute markieren
+                if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    dayDiv.classList.add('today');
+                }
+                
+                dayDiv.innerHTML = `<div class="calendar-day-number">${day}</div>`;
+                dayDiv.onclick = () => alert(`Tag ${day}.${month+1}.${year} ausgewählt - Buchungsfunktion kommt bald!`);
+                
+                daysContainer.appendChild(dayDiv);
+            }
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function currentMonth() {
+            currentDate = new Date();
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        // Initial render
+        renderCalendar();
+    </script>
+</body>
+</html>

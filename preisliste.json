@@ -1,0 +1,648 @@
+{
+  "kategorien": [
+    {
+      "id": "100",
+      "name": "Elektro"
+    },
+    {
+      "id": "400",
+      "name": "Bremsen"
+    },
+    {
+      "id": "800",
+      "name": "Divers"
+    },
+    {
+      "id": "500",
+      "name": "Kette / Schaltung"
+    },
+    {
+      "id": "900",
+      "name": "Leihräder/Mieten/ VK-Artikel"
+    },
+    {
+      "id": "200",
+      "name": "Inspektionen"
+    },
+    {
+      "id": "600",
+      "name": "Fahrgestell"
+    },
+    {
+      "id": "300",
+      "name": "Reifen/Schläuche"
+    },
+    {
+      "id": "700",
+      "name": "Felge / Speiche"
+    }
+  ],
+  "artikel": [
+    {
+      "id": "101",
+      "name": "Lichtkabel verlegen",
+      "preis": 15.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "401",
+      "name": "V-Brakes erneuern und einstellen",
+      "preis": 15.0,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "801",
+      "name": "diverse Kontrollarbeiten 5€",
+      "preis": 5.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "102",
+      "name": "Scheinwerfer",
+      "preis": 30.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "402",
+      "name": "Bremszug innen erneuern",
+      "preis": 17.5,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "802",
+      "name": "diverse Kontrollarbeiten 10€",
+      "preis": 10.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "103",
+      "name": "LED Rücklicht Gepäckträger",
+      "preis": 24.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "403",
+      "name": "Bremszug innen + Außen erneuern",
+      "preis": 20.0,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "803",
+      "name": "diverse Kontrollarbeiten 15€",
+      "preis": 15.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "104",
+      "name": "Rücklicht Schutzblech",
+      "preis": 20.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "404",
+      "name": "Bremsbeläge Magura Felgenbremsen wechseln",
+      "preis": 20.0,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "804",
+      "name": "diverse Kleinteile",
+      "preis": 0.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "105",
+      "name": "Akku Rücklicht",
+      "preis": 24.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "405",
+      "name": "Scheibenbremsbeläge wechseln",
+      "preis": 25.5,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "805",
+      "name": "Lagerware inkl. Montage",
+      "preis": 0.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "106",
+      "name": "Dynamo inkl. Kappe",
+      "preis": 21.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "408",
+      "name": "Bremszug innen (Trommelbremse)",
+      "preis": 13.0,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "806",
+      "name": "sonstige Montage",
+      "preis": 0.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "107",
+      "name": "Scheinwerferbirne",
+      "preis": 6.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "409",
+      "name": "Bremsen entlüften + befüllen (Pro seite)",
+      "preis": 15.0,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "807",
+      "name": "sonstige Montage Z.-Material",
+      "preis": 0.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "108",
+      "name": "Rücklichtbirne",
+      "preis": 4.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "410",
+      "name": "Bremshebel V-Brake",
+      "preis": 30.0,
+      "kategorie_id": "400"
+    },
+    {
+      "id": "808",
+      "name": "Mehrarbeit",
+      "preis": 0.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "109",
+      "name": "neue Batterien",
+      "preis": 5.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "110",
+      "name": "Akku Lichtset inkl. Montage",
+      "preis": 20.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "501",
+      "name": "Kette spannen inkl Nabenschaltung justieren",
+      "preis": 10.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "901",
+      "name": "Tagespreis E-Bike",
+      "preis": 25.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "111",
+      "name": "Scheinwerfer E-Bike",
+      "preis": 27.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "502",
+      "name": "Kettenschaltung einstellen",
+      "preis": 18.5,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "902",
+      "name": "Tagespreis konventionell",
+      "preis": 10.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "112",
+      "name": "Rücklicht E-Bike",
+      "preis": 17.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "503",
+      "name": "Neue Kette (Nabenschaltung)",
+      "preis": 25.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "903",
+      "name": "Lieferservice",
+      "preis": 4.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "113",
+      "name": "Batterie-Scheinwerfer Hollandrad",
+      "preis": 21.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "504",
+      "name": "Kette + Ritzel",
+      "preis": 50.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "904",
+      "name": "Abholservice",
+      "preis": 4.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "114",
+      "name": "Tacho",
+      "preis": 25.0,
+      "kategorie_id": "100"
+    },
+    {
+      "id": "505",
+      "name": "Kette 9fach",
+      "preis": 42.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "905",
+      "name": "Stornogebühren Leihräder",
+      "preis": 0.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "506",
+      "name": "Kette kürzen bis 9fach ink.Schloss",
+      "preis": 15.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "910",
+      "name": "Tagesmiete Bustreff",
+      "preis": 1.5,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "201",
+      "name": "Durchsicht StVo",
+      "preis": 25.0,
+      "kategorie_id": "200"
+    },
+    {
+      "id": "507",
+      "name": "neuer Schaltzug inkl. justieren",
+      "preis": 17.5,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "911",
+      "name": "Monatsmiete Bustreff",
+      "preis": 20.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "202",
+      "name": "Inspektion E-Bike",
+      "preis": 30.0,
+      "kategorie_id": "200"
+    },
+    {
+      "id": "508",
+      "name": "Gangschaltung 3-fach neu",
+      "preis": 40.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "912",
+      "name": "Jahresmiete Bustreff",
+      "preis": 140.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "203",
+      "name": "Inspektion Bosch",
+      "preis": 65.0,
+      "kategorie_id": "200"
+    },
+    {
+      "id": "509",
+      "name": "Gangschaltung 7/8 Gang neu",
+      "preis": 40.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "913",
+      "name": "Monatsmiete Bahnhof",
+      "preis": 20.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "204",
+      "name": "Inspektion Bosch mit Akkucheck",
+      "preis": 85.0,
+      "kategorie_id": "200"
+    },
+    {
+      "id": "510",
+      "name": "Schaltzug SRAM incl. Klickbox",
+      "preis": 20.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "914",
+      "name": "Jahresmiete Bahnhof",
+      "preis": 140.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "205",
+      "name": "Bosch Akku-Check (ohne Inspek.)",
+      "preis": 35.0,
+      "kategorie_id": "200"
+    },
+    {
+      "id": "511:",
+      "name": "Schaltzug innen / außen erneuern",
+      "preis": 20.0,
+      "kategorie_id": "500"
+    },
+    {
+      "id": "915",
+      "name": "Jahresmiete MA",
+      "preis": 126.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "206",
+      "name": "Reinigung",
+      "preis": 25.0,
+      "kategorie_id": "200"
+    },
+    {
+      "id": "920",
+      "name": "Kaution Bustreff",
+      "preis": 10.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "601",
+      "name": "Lenkergriffe erneuern",
+      "preis": 15.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "922",
+      "name": "Kartenverlust/beschädigt Bustreff",
+      "preis": 10.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "301",
+      "name": "Schlauch flicken",
+      "preis": 10.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "602",
+      "name": "Lenkkopflager o.A. Head",
+      "preis": 10.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "923",
+      "name": "Kaution Bahnhof",
+      "preis": 10.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "302",
+      "name": "neuer Schlauch inkl. Montage",
+      "preis": 25.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "603",
+      "name": "Sattelkloben montieren",
+      "preis": 8.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "924",
+      "name": "Kaution zurück Bahnhof",
+      "preis": -10.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "303",
+      "name": "Reifen  (1)",
+      "preis": 40.5,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "604",
+      "name": "Standardsattel mit Montage",
+      "preis": 25.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "925",
+      "name": "Kartenverlust/beschädigt Bahnhof",
+      "preis": 10.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "304",
+      "name": "Reifen (1) mit Schlauch",
+      "preis": 49.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "605",
+      "name": "neue Klingel montiert",
+      "preis": 5.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "932",
+      "name": "Magura Bremsbacken FelgenbremseVerkauf",
+      "preis": 8.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "305",
+      "name": "Reifen (3)",
+      "preis": 45.5,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "606",
+      "name": "neues Schloss",
+      "preis": 20.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "933",
+      "name": "Klingel Verkauf",
+      "preis": 3.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "306",
+      "name": "Reifen (3) mit Schlauch",
+      "preis": 54.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "607",
+      "name": "Sattelstütze",
+      "preis": 15.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "934",
+      "name": "Kabelschloss Verkauf",
+      "preis": 8.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "307",
+      "name": "Reifen (5)",
+      "preis": 47.5,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "608",
+      "name": "Seitenbauständer incl. Montage",
+      "preis": 21.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "935",
+      "name": "V-Brakes Verkauf",
+      "preis": 5.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "308",
+      "name": "Reifen (5) mit Schlauch",
+      "preis": 56.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "609",
+      "name": "Hinterbauständer incl. Montage",
+      "preis": 25.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "936",
+      "name": "sonstige VK-Artikel",
+      "preis": 0.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "309",
+      "name": "Mantel (7)",
+      "preis": 58.5,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "610",
+      "name": "Pedalen wecheseln",
+      "preis": 15.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "950",
+      "name": "Reifen Condura (1) Verkauf",
+      "preis": 24.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "310",
+      "name": "Mantel (7) mit Schlauch",
+      "preis": 67.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "611",
+      "name": "Pedalarm wechseln",
+      "preis": 20.0,
+      "kategorie_id": "600"
+    },
+    {
+      "id": "951",
+      "name": "Reifen Condura (5) Verkauf",
+      "preis": 31.0,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "311",
+      "name": "Reifen Impac",
+      "preis": 40.5,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "952",
+      "name": "Reifen Condura (7) inkl. Schlauch Verkauf",
+      "preis": 50.5,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "312",
+      "name": "Reifen Impac mit Schlauch",
+      "preis": 49.0,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "702",
+      "name": "Vorder- o. Hinterrad zentrieren",
+      "preis": 10.0,
+      "kategorie_id": "700"
+    },
+    {
+      "id": "953",
+      "name": "diverse Schläuche Verkauf",
+      "preis": 8.5,
+      "kategorie_id": "900"
+    },
+    {
+      "id": "313",
+      "name": "Felgenband",
+      "preis": 2.5,
+      "kategorie_id": "300"
+    },
+    {
+      "id": "703",
+      "name": "Vorder- o. zentrieren inkl. Speichentausch",
+      "preis": 20.0,
+      "kategorie_id": "700"
+    },
+    {
+      "id": "704",
+      "name": "Speichenstrahler montieren vorne oder hinten (1Satz=2Stk)",
+      "preis": 4.5,
+      "kategorie_id": "700"
+    },
+    {
+      "id": "804",
+      "name": "- 808, 905 und 936: Preis auf Anfrage",
+      "preis": 0.0,
+      "kategorie_id": "800"
+    },
+    {
+      "id": "705",
+      "name": "Felge einspeichen komplett",
+      "preis": 50.0,
+      "kategorie_id": "700"
+    }
+  ]
+}

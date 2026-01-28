@@ -1,0 +1,92 @@
+2026-01-27 02:02:48,292 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:02:48,293 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:02:49,304 - INFO - 192.168.178.53 - - [27/Jan/2026 02:02:49] "GET /ping HTTP/1.1" 200 -
+2026-01-27 02:02:55,067 - INFO - 192.168.178.53 - - [27/Jan/2026 02:02:55] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:07:20,236 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:07:20,237 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:07:33,232 - INFO - 192.168.178.53 - - [27/Jan/2026 02:07:33] "GET /ping HTTP/1.1" 200 -
+2026-01-27 02:07:41,259 - INFO - Content-Type: multipart/form-data; boundary=d2f52502-a91c-4270-8150-ac53e3ad528b
+2026-01-27 02:07:41,262 - INFO - Form keys: ['auftrag']
+2026-01-27 02:07:41,263 - INFO - Files keys: []
+2026-01-27 02:07:41,264 - INFO - 192.168.178.53 - - [27/Jan/2026 02:07:41] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:08:58,273 - INFO - Content-Type: multipart/form-data; boundary=a81c13a3-e232-4468-a612-56118c7faf33
+2026-01-27 02:08:58,278 - INFO - Form keys: ['auftrag']
+2026-01-27 02:08:58,278 - INFO - Files keys: []
+2026-01-27 02:08:58,279 - INFO - 192.168.178.53 - - [27/Jan/2026 02:08:58] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:11:20,101 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:11:20,101 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:11:25,799 - INFO - Content-Type: multipart/form-data; boundary=84a0ba8c-522a-43d4-afd0-5e536a964299
+2026-01-27 02:11:25,803 - INFO - Form keys: ['auftrag']
+2026-01-27 02:11:25,804 - INFO - Files keys: []
+2026-01-27 02:11:25,805 - INFO - 192.168.178.53 - - [27/Jan/2026 02:11:25] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:11:29,736 - INFO - Content-Type: multipart/form-data; boundary=296438ae-4f92-42e0-85b5-0b863e8e8c93
+2026-01-27 02:11:29,741 - INFO - Form keys: ['auftrag']
+2026-01-27 02:11:29,741 - INFO - Files keys: []
+2026-01-27 02:11:29,742 - INFO - 192.168.178.53 - - [27/Jan/2026 02:11:29] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:11:31,822 - INFO - Content-Type: multipart/form-data; boundary=c516d965-4661-4c2a-b791-7e365275d4d5
+2026-01-27 02:11:31,826 - INFO - Form keys: ['auftrag']
+2026-01-27 02:11:31,827 - INFO - Files keys: []
+2026-01-27 02:11:31,827 - INFO - 192.168.178.53 - - [27/Jan/2026 02:11:31] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:11:33,049 - INFO - Content-Type: multipart/form-data; boundary=f457cb85-84fe-4b98-9972-7b6513608a69
+2026-01-27 02:11:33,054 - INFO - Form keys: ['auftrag']
+2026-01-27 02:11:33,055 - INFO - Files keys: []
+2026-01-27 02:11:33,056 - INFO - 192.168.178.53 - - [27/Jan/2026 02:11:33] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:12:54,587 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:12:54,587 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:12:59,006 - INFO - Content-Type: multipart/form-data; boundary=abde89f1-b92e-40ab-8c8f-596ae001922c
+2026-01-27 02:12:59,011 - INFO - Form keys: ['auftrag']
+2026-01-27 02:12:59,011 - INFO - Files keys: []
+2026-01-27 02:12:59,012 - INFO - Auftrag JSON length: 12094 bytes
+2026-01-27 02:12:59,012 - INFO - Auftrag ID: None
+2026-01-27 02:12:59,013 - INFO - 192.168.178.53 - - [27/Jan/2026 02:12:59] "[31m[1mPOST /upload/auftrag HTTP/1.1[0m" 400 -
+2026-01-27 02:14:14,895 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:14:14,896 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:14:22,349 - INFO - Content-Type: multipart/form-data; boundary=51ebd0a2-3639-4466-8b87-6332ddb650d0
+2026-01-27 02:14:22,354 - INFO - Form keys: ['auftrag']
+2026-01-27 02:14:22,354 - INFO - Files keys: []
+2026-01-27 02:14:22,354 - INFO - Auftrag JSON length: 12094 bytes
+2026-01-27 02:14:22,355 - INFO - Auftrag ID: None
+2026-01-27 02:14:22,355 - INFO - Trying auftragsnummer field: 12345
+2026-01-27 02:14:22,358 - INFO - Saved Auftrag #12345
+2026-01-27 02:14:22,359 - INFO - 192.168.178.53 - - [27/Jan/2026 02:14:22] "POST /upload/auftrag HTTP/1.1" 200 -
+2026-01-27 02:24:07,783 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:24:07,784 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:28:11,044 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.178.53:5000
+2026-01-27 02:28:11,044 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 02:28:14,595 - INFO - 192.168.178.53 - - [27/Jan/2026 02:28:14] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:28:14,635 - INFO - 192.168.178.53 - - [27/Jan/2026 02:28:14] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-27 02:28:58,162 - INFO - 127.0.0.1 - - [27/Jan/2026 02:28:58] "GET /dashboard HTTP/1.1" 200 -
+2026-01-27 02:28:58,180 - INFO - 127.0.0.1 - - [27/Jan/2026 02:28:58] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:28:58,394 - INFO - 127.0.0.1 - - [27/Jan/2026 02:28:58] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-27 02:29:05,602 - INFO - Status geändert: Auftrag #12345 → OFFEN
+2026-01-27 02:29:05,603 - INFO - 127.0.0.1 - - [27/Jan/2026 02:29:05] "POST /update-status HTTP/1.1" 200 -
+2026-01-27 02:29:21,423 - INFO - Status geändert: Auftrag #12345 → OFFEN
+2026-01-27 02:29:21,424 - INFO - 127.0.0.1 - - [27/Jan/2026 02:29:21] "POST /update-status HTTP/1.1" 200 -
+2026-01-27 02:29:29,246 - INFO - 127.0.0.1 - - [27/Jan/2026 02:29:29] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:29:58,919 - INFO - 127.0.0.1 - - [27/Jan/2026 02:29:58] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:30:29,236 - INFO - 127.0.0.1 - - [27/Jan/2026 02:30:29] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:30:58,925 - INFO - 127.0.0.1 - - [27/Jan/2026 02:30:58] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:31:29,233 - INFO - 127.0.0.1 - - [27/Jan/2026 02:31:29] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:31:58,925 - INFO - 127.0.0.1 - - [27/Jan/2026 02:31:58] "GET /list HTTP/1.1" 200 -
+2026-01-27 02:32:28,505 - INFO - 127.0.0.1 - - [27/Jan/2026 02:32:28] "GET /list HTTP/1.1" 200 -

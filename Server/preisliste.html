@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preisliste Verwaltung - BikeWorkshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #d0d0d0;
+        }
+
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+        }
+
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+
+        .btn-danger {
+            background: #f44336;
+        }
+
+        .btn-danger:hover {
+            background: #da190b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f8f8f8;
+            font-weight: 600;
+            color: #555;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            margin: 0 4px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .edit-btn {
+            background: #2196F3;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #0b7dda;
+        }
+
+        .delete-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #da190b;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            border-color: #4CAF50;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏷️ Preisliste Verwaltung</h1>
+        <p>Artikel und Kategorien für die BikeWorkshop App</p>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('artikel')">📦 Artikel</button>
+            <button class="tab" onclick="switchTab('kategorien')">📁 Kategorien</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Gesamt Artikel</h3>
+                <p id="totalArtikel">0</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h3>Kategorien</h3>
+                <p id="totalKategorien">0</p>
+            </div>
+        </div>
+
+        <div id="artikelTab" class="tab-content active">
+            <div class="controls">
+                <input type="text" id="searchArtikel" placeholder="🔍 Suche nach Nummer oder Name..." oninput="filterArtikel()">
+                <select id="filterKategorie" onchange="filterArtikel()">
+                    <option value="">Alle Kategorien</option>
+                </select>
+                <button class="btn" onclick="openArtikelModal()">➕ Neuer Artikel</button>
+            </div>
+
+            <div id="artikelLoading" class="loading">Lade Artikel...</div>
+            <div id="artikelEmpty" class="empty-state" style="display: none;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>
+                <h3>Keine Artikel gefunden</h3>
+                <p>Erstelle deinen ersten Artikel</p>
+            </div>
+
+            <table id="artikelTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Nr.</th>
+                        <th>Name</th>
+                        <th>Kategorie</th>
+                        <th>Preis</th>
+                        <th>Aktionen</th>
+                    </tr>
+                </thead>
+                <tbody id="artikelBody"></tbody>
+            </table>
+        </div>
+
+        <div id="kategorienTab" class="tab-content">
+            <button class="btn" onclick="openKategorieModal()" style="margin-bottom: 20px;">➕ Neue Kategorie</button>
+
+            <div id="kategorienLoading" class="loading">Lade Kategorien...</div>
+            <div id="kategorienEmpty" class="empty-state" style="display: none;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
+                </svg>
+                <h3>Keine Kategorien vorhanden</h3>
+                <p>Erstelle deine erste Kategorie</p>
+            </div>
+
+            <div id="kategorienGrid" class="categories-grid"></div>
+        </div>
+    </div>
+
+    <div id="artikelModal" class="modal">
+        <div class="modal-content">
+            <h2 id="artikelModalTitle">Neuer Artikel</h2>
+            <form id="artikelForm" onsubmit="saveArtikel(event)">
+                <input type="hidden" id="artikelId">
+                
+                <div class="form-group">
+                    <label for="artikelNr">Artikel-Nummer *</label>
+                    <input type="text" id="artikelNr" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="artikelName">Name *</label>
+                    <input type="text" id="artikelName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="artikelKategorie">Kategorie *</label>
+                    <select id="artikelKategorie" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="artikelPreis">Preis (€) *</label>
+                    <input type="number" id="artikelPreis" step="0.01" min="0" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeArtikelModal()">Abbrechen</button>
+                    <button type="submit" class="btn">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="kategorieModal" class="modal">
+        <div class="modal-content">
+            <h2 id="kategorieModalTitle">Neue Kategorie</h2>
+            <form id="kategorieForm" onsubmit="saveKategorie(event)">
+                <input type="hidden" id="kategorieId">
+                
+                <div class="form-group">
+                    <label for="kategorieName">Name *</label>
+                    <input type="text" id="kategorieName" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeKategorieModal()">Abbrechen</button>
+                    <button type="submit" class="btn">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let preisliste = {
+            kategorien: [],
+            artikel: []
+        };
+
+        window.onload = function() {
+            loadPreisliste();
+        };
+
+        async function loadPreisliste() {
+            try {
+                const response = await fetch('/preisliste');
+                const data = await response.json();
+                
+                if (data.success) {
+                    preisliste = data;
+                    renderArtikel();
+                    renderKategorien();
+                    updateStats();
+                    populateKategorieDropdowns();
+                }
+            } catch (error) {
+                console.error('Fehler beim Laden:', error);
+                alert('Fehler beim Laden der Preisliste');
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalArtikel').textContent = preisliste.artikel.length;
+            document.getElementById('totalKategorien').textContent = preisliste.kategorien.length;
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function renderArtikel() {
+            const loading = document.getElementById('artikelLoading');
+            const empty = document.getElementById('artikelEmpty');
+            const table = document.getElementById('artikelTable');
+            const tbody = document.getElementById('artikelBody');
+
+            loading.style.display = 'none';
+
+            if (preisliste.artikel.length === 0) {
+                empty.style.display = 'block';
+                table.style.display = 'none';
+                return;
+            }
+
+            empty.style.display = 'none';
+            table.style.display = 'table';
+            tbody.innerHTML = '';
+
+            preisliste.artikel.forEach(artikel => {
+                const kategorie = preisliste.kategorien.find(k => k.id === artikel.kategorie_id);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${artikel.id}</td>
+                    <td>${artikel.name}</td>
+                    <td>${kategorie ? kategorie.name : '-'}</td>
+                    <td class="price">${artikel.preis.toFixed(2)} €</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick='editArtikel(${JSON.stringify(artikel)})'>✏️</button>
+                        <button class="action-btn delete-btn" onclick="deleteArtikel('${artikel.id}')">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterArtikel() {
+            const search = document.getElementById('searchArtikel').value.toLowerCase();
+            const kategorie = document.getElementById('filterKategorie').value;
+
+            const rows = document.querySelectorAll('#artikelBody tr');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const kategorieText = row.cells[2].textContent;
+
+                const matchSearch = text.includes(search);
+                const matchKategorie = !kategorie || kategorieText === kategorie;
+
+                row.style.display = matchSearch && matchKategorie ? '' : 'none';
+            });
+        }
+
+        function openArtikelModal(artikel = null) {
+            document.getElementById('artikelModalTitle').textContent = artikel ? 'Artikel bearbeiten' : 'Neuer Artikel';
+            document.getElementById('artikelId').value = artikel ? artikel.id : '';
+            document.getElementById('artikelNr').value = artikel ? artikel.id : '';
+            document.getElementById('artikelName').value = artikel ? artikel.name : '';
+            document.getElementById('artikelKategorie').value = artikel ? artikel.kategorie_id : '';
+            document.getElementById('artikelPreis').value = artikel ? artikel.preis : '';
+            
+            document.getElementById('artikelNr').disabled = !!artikel;
+            document.getElementById('artikelModal').classList.add('active');
+        }
+
+        function closeArtikelModal() {
+            document.getElementById('artikelModal').classList.remove('active');
+            document.getElementById('artikelForm').reset();
+        }
+
+        function editArtikel(artikel) {
+            openArtikelModal(artikel);
+        }
+
+        async function saveArtikel(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('artikelId').value;
+            const data = {
+                id: document.getElementById('artikelNr').value,
+                name: document.getElementById('artikelName').value,
+                kategorie_id: document.getElementById('artikelKategorie').value,
+                preis: parseFloat(document.getElementById('artikelPreis').value)
+            };
+
+            try {
+                const url = id ? `/artikel/${id}` : '/artikel';
+                const method = id ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    closeArtikelModal();
+                    loadPreisliste();
+                } else {
+                    alert('Fehler: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Fehler beim Speichern:', error);
+                alert('Fehler beim Speichern');
+            }
+        }
+
+        async function deleteArtikel(id) {
+            if (!confirm('Artikel wirklich löschen?')) return;
+
+            try {
+                const response = await fetch(`/artikel/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+
+                if (result.success) {
+                    loadPreisliste();
+                } else {
+                    alert('Fehler: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Fehler beim Löschen:', error);
+                alert('Fehler beim Löschen');
+            }
+        }
+
+        function renderKategorien() {
+            const loading = document.getElementById('kategorienLoading');
+            const empty = document.getElementById('kategorienEmpty');
+            const grid = document.getElementById('kategorienGrid');
+
+            loading.style.display = 'none';
+
+            if (preisliste.kategorien.length === 0) {
+                empty.style.display = 'block';
+                grid.innerHTML = '';
+                return;
+            }
+
+            empty.style.display = 'none';
+            grid.innerHTML = '';
+
+            preisliste.kategorien.forEach(kategorie => {
+                const artikelCount = preisliste.artikel.filter(a => a.kategorie_id === kategorie.id).length;
+                
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <h3>${kategorie.name}</h3>
+                    <p>${artikelCount} Artikel</p>
+                    <div class="category-actions">
+                        <button class="btn btn-secondary" onclick='editKategorie(${JSON.stringify(kategorie)})'>✏️ Bearbeiten</button>
+                        <button class="btn btn-danger" onclick="deleteKategorie('${kategorie.id}', ${artikelCount})">🗑️ Löschen</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openKategorieModal(kategorie = null) {
+            document.getElementById('kategorieModalTitle').textContent = kategorie ? 'Kategorie bearbeiten' : 'Neue Kategorie';
+            document.getElementById('kategorieId').value = kategorie ? kategorie.id : '';
+            document.getElementById('kategorieName').value = kategorie ? kategorie.name : '';
+            
+            document.getElementById('kategorieModal').classList.add('active');
+        }
+
+        function closeKategorieModal() {
+            document.getElementById('kategorieModal').classList.remove('active');
+            document.getElementById('kategorieForm').reset();
+        }
+
+        function editKategorie(kategorie) {
+            openKategorieModal(kategorie);
+        }
+
+        async function saveKategorie(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('kategorieId').value;
+            const data = {
+                name: document.getElementById('kategorieName').value
+            };
+
+            try {
+                const url = id ? `/kategorien/${id}` : '/kategorien';
+                const method = id ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    closeKategorieModal();
+                    loadPreisliste();
+                } else {
+                    alert('Fehler: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Fehler beim Speichern:', error);
+                alert('Fehler beim Speichern');
+            }
+        }
+
+        async function deleteKategorie(id, artikelCount) {
+            if (artikelCount > 0) {
+                alert('Kategorie kann nicht gelöscht werden - enthält noch ' + artikelCount + ' Artikel!');
+                return;
+            }
+
+            if (!confirm('Kategorie wirklich löschen?')) return;
+
+            try {
+                const response = await fetch(`/kategorien/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+
+                if (result.success) {
+                    loadPreisliste();
+                } else {
+                    alert('Fehler: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Fehler beim Löschen:', error);
+                alert('Fehler beim Löschen');
+            }
+        }
+
+        function populateKategorieDropdowns() {
+            const filterDropdown = document.getElementById('filterKategorie');
+            const artikelDropdown = document.getElementById('artikelKategorie');
+
+            filterDropdown.innerHTML = '<option value="">Alle Kategorien</option>';
+            preisliste.kategorien.forEach(kat => {
+                filterDropdown.innerHTML += `<option value="${kat.name}">${kat.name}</option>`;
+            });
+
+            artikelDropdown.innerHTML = '<option value="">Bitte wählen...</option>';
+            preisliste.kategorien.forEach(kat => {
+                artikelDropdown.innerHTML += `<option value="${kat.id}">${kat.name}</option>`;
+            });
+        }
+    </script>
+</body>
+</html>

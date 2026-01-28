@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeWorkshop - Hauptmenü</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header { 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 40px; 
+            padding: 40px 20px; 
+        }
+        
+        .header h1 { 
+            font-size: 3.5em; 
+            margin-bottom: 10px; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        }
+        
+        .header p { 
+            font-size: 1.3em; 
+            opacity: 0.95; 
+        }
+        
+        .dashboard-section { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 30px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        
+        .section-title { 
+            font-size: 1.8em; 
+            font-weight: bold; 
+            color: #333; 
+            margin-bottom: 20px; 
+            padding-bottom: 15px; 
+            border-bottom: 3px solid #667eea; 
+        }
+        
+        .ticker-container { 
+            background: #f8f9fa; 
+            border-radius: 12px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+        }
+        
+        .ticker-title { 
+            font-weight: bold; 
+            color: #667eea; 
+            margin-bottom: 15px; 
+            font-size: 1.2em; 
+        }
+        
+        .leihrad-item { 
+            background: white; 
+            border-left: 4px solid #667eea; 
+            padding: 12px 15px; 
+            margin-bottom: 10px; 
+            border-radius: 6px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .leihrad-info { flex: 1; }
+        .leihrad-name { font-weight: bold; color: #333; margin-bottom: 4px; }
+        .leihrad-dates { color: #666; font-size: 0.9em; }
+        .leihrad-status { 
+            padding: 6px 12px; 
+            border-radius: 20px; 
+            font-size: 0.85em; 
+            font-weight: bold; 
+        }
+        .leihrad-status.active { background: #ffd; color: #880; }
+        .leihrad-status.upcoming { background: #e3f2fd; color: #1976d2; }
+        
+        .auftraege-quick { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 15px; 
+        }
+        
+        .auftrag-mini { 
+            background: white; 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            padding: 15px; 
+            transition: all 0.2s; 
+            cursor: pointer; 
+        }
+        
+        .auftrag-mini:hover { 
+            border-color: #667eea; 
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+        }
+        
+        .auftrag-mini-nummer { 
+            font-size: 1.4em; 
+            font-weight: bold; 
+            color: #333; 
+            margin-bottom: 8px; 
+        }
+        
+        .auftrag-mini-date { 
+            color: #999; 
+            font-size: 0.85em; 
+        }
+        
+        .modules-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+        }
+        
+        .module-card { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            border-radius: 20px; 
+            padding: 35px 30px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+            position: relative; 
+            overflow: hidden; 
+        }
+        
+        .module-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%); 
+            opacity: 0; 
+            transition: opacity 0.3s; 
+        }
+        
+        .module-card:hover::before { opacity: 1; }
+        
+        .module-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25); 
+        }
+        
+        .module-icon { 
+            font-size: 4em; 
+            margin-bottom: 15px; 
+            display: block; 
+        }
+        
+        .module-title { 
+            font-size: 1.6em; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+        }
+        
+        .module-description { 
+            font-size: 0.95em; 
+            opacity: 0.95; 
+            line-height: 1.5; 
+        }
+        
+        .module-badge { 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            background: rgba(255,255,255,0.3); 
+            padding: 5px 12px; 
+            border-radius: 15px; 
+            font-size: 0.75em; 
+            font-weight: bold; 
+        }
+        
+        .empty-ticker { 
+            text-align: center; 
+            color: #999; 
+            padding: 30px; 
+            font-style: italic; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚴 BikeWorkshop</h1>
+            <p>Werkstatt-Management System</p>
+        </div>
+
+        <!-- LIVE TICKER SECTION -->
+        <div class="dashboard-section">
+            <div class="section-title">📊 Live Dashboard</div>
+            
+            <!-- Leihräder Ticker -->
+            <div class="ticker-container">
+                <div class="ticker-title">🚲 Aktuelle Leihräder</div>
+                <div id="leihraeder-ticker">
+                    <div class="empty-ticker">Keine aktiven Leihräder</div>
+                </div>
+            </div>
+            
+            <!-- Aufträge Ticker -->
+            <div class="ticker-container">
+                <div class="ticker-title">📋 Älteste offene Aufträge (Top 5)</div>
+                <div id="auftraege-ticker" class="auftraege-quick">
+                    <div class="empty-ticker" style="grid-column: 1/-1;">Keine offenen Aufträge</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE SECTION -->
+        <div class="dashboard-section">
+            <div class="section-title">🛠️ Module</div>
+            <div class="modules-grid">
+                
+                <!-- Dashboard Modul -->
+                <div class="module-card" onclick="window.location.href='dashboard-final.html'">
+                    <span class="module-icon">🔧</span>
+                    <div class="module-title">Aufträge Dashboard</div>
+                    <div class="module-description">Übersicht aller Werkstatt-Aufträge mit Status-Tracking und Inspektion</div>
+                </div>
+
+                <!-- Leihräder Modul -->
+                <div class="module-card" onclick="window.location.href='leihraeder.html'">
+                    <span class="module-badge">GEPLANT</span>
+                    <span class="module-icon">🚲</span>
+                    <div class="module-title">Leihräder</div>
+                    <div class="module-description">Kalender-Verwaltung für Leihräder mit Buchungsübersicht</div>
+                </div>
+
+                <!-- Preisliste Modul -->
+                <div class="module-card" onclick="window.location.href='preisliste.html'">
+                    <span class="module-badge">GEPLANT</span>
+                    <span class="module-icon">💰</span>
+                    <div class="module-title">Preisliste</div>
+                    <div class="module-description">Artikel und Preise verwalten für Reparaturen</div>
+                </div>
+
+                <!-- Weitere Module können hier hinzugefügt werden -->
+                <div class="module-card" style="background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);">
+                    <span class="module-badge">KOMMT</span>
+                    <span class="module-icon">📊</span>
+                    <div class="module-title">Statistiken</div>
+                    <div class="module-description">Auswertungen und Reports</div>
+                </div>
+
+                <div class="module-card" style="background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);">
+                    <span class="module-badge">KOMMT</span>
+                    <span class="module-icon">👥</span>
+                    <div class="module-title">Kunden</div>
+                    <div class="module-description">Kundenverwaltung</div>
+                </div>
+
+                <div class="module-card" style="background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);">
+                    <span class="module-badge">KOMMT</span>
+                    <span class="module-icon">⚙️</span>
+                    <div class="module-title">Einstellungen</div>
+                    <div class="module-description">System-Konfiguration</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Live-Daten laden
+        async function loadLiveData() {
+            try {
+                // Aufträge laden
+                const response = await fetch('/list');
+                const data = await response.json();
+                
+                if (data.success && data.auftraege) {
+                    // Älteste 5 "Nicht begonnen" Aufträge
+                    const offeneAuftraege = data.auftraege
+                        .filter(a => a.status === 'NICHT_BEGONNEN')
+                        .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
+                        .slice(0, 5);
+                    
+                    const tickerContainer = document.getElementById('auftraege-ticker');
+                    
+                    if (offeneAuftraege.length === 0) {
+                        tickerContainer.innerHTML = '<div class="empty-ticker" style="grid-column: 1/-1;">Keine offenen Aufträge</div>';
+                    } else {
+                        tickerContainer.innerHTML = offeneAuftraege.map(auftrag => {
+                            const date = new Date(auftrag.timestamp);
+                            const daysAgo = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60 * 24));
+                            return `
+                                <div class="auftrag-mini" onclick="window.location.href='dashboard-final.html'">
+                                    <div class="auftrag-mini-nummer">#${auftrag.auftragsnummer}</div>
+                                    <div class="auftrag-mini-date">
+                                        ${date.toLocaleDateString('de-DE')}
+                                        ${daysAgo > 0 ? `<br><span style="color: #c33; font-weight: bold;">vor ${daysAgo} Tag${daysAgo > 1 ? 'en' : ''}</span>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Fehler beim Laden der Live-Daten:', error);
+            }
+
+            // TODO: Leihräder laden (wenn API verfügbar)
+            await loadLeihraeder();
+        }
+
+        async function loadLeihraeder() {
+            try {
+                // Placeholder - wird später mit echter API ersetzt
+                const response = await fetch('/leihraeder/active');
+                const data = await response.json();
+                
+                if (data.success && data.leihraeder && data.leihraeder.length > 0) {
+                    const container = document.getElementById('leihraeder-ticker');
+                    const now = new Date();
+                    
+                    container.innerHTML = data.leihraeder.map(rad => {
+                        const von = new Date(rad.von);
+                        const bis = new Date(rad.bis);
+                        const isActive = now >= von && now <= bis;
+                        const statusClass = isActive ? 'active' : 'upcoming';
+                        const statusText = isActive ? 'Aktiv' : 'Demnächst';
+                        
+                        return `
+                            <div class="leihrad-item">
+                                <div class="leihrad-info">
+                                    <div class="leihrad-name">${rad.name} ${rad.kunde ? '- ' + rad.kunde : ''}</div>
+                                    <div class="leihrad-dates">
+                                        ${von.toLocaleDateString('de-DE')} - ${bis.toLocaleDateString('de-DE')}
+                                    </div>
+                                </div>
+                                <div class="leihrad-status ${statusClass}">${statusText}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (error) {
+                // API noch nicht verfügbar - Placeholder anzeigen
+                console.log('Leihräder-API noch nicht verfügbar');
+            }
+        }
+
+        // Initial laden
+        loadLiveData();
+        
+        // Alle 5 Sekunden aktualisieren
+        setInterval(loadLiveData, 5000);
+    </script>
+</body>
+</html>

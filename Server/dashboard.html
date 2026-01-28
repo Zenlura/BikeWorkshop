@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeWorkshop Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; overflow-x: hidden; }
+        .main-container { display: flex; gap: 20px; max-width: 1600px; margin: 0 auto; transition: margin-right 0.3s ease; }
+        .main-container.sidebar-open { margin-right: 450px; }
+        .content { flex: 1; min-width: 0; }
+        .header { background: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .header h1 { color: #333; font-size: 2.5em; margin-bottom: 10px; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .stats { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+        .stat { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 25px; border-radius: 10px; font-weight: bold; }
+        .stat-number { font-size: 2em; display: block; }
+        .stat-label { font-size: 0.9em; opacity: 0.9; }
+        .search-box { margin-top: 20px; }
+        .search-box input { width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 1.1em; }
+        .search-box input:focus { outline: none; border-color: #667eea; }
+        .auftraege-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .auftrag-card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+        .auftrag-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .auftrag-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .auftrag-nummer { font-size: 1.8em; font-weight: bold; color: #333; }
+        .delete-btn { background: #fee; color: #c33; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1.2em; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+        .delete-btn:hover { background: #fcc; transform: scale(1.1); }
+        .auftrag-date { color: #999; font-size: 0.9em; margin-bottom: 15px; }
+        .status-badge { padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .status-NICHT_BEGONNEN { background: #fee; color: #c33; }
+        .status-IN_BEARBEITUNG { background: #ffd; color: #880; }
+        .status-FERTIG { background: #efe; color: #3a3; }
+        .ampel { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .ampel-rot { background: #f44; }
+        .ampel-gelb { background: #fa0; }
+        .ampel-gruen { background: #4a4; }
+        .warten-checkbox { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.9em; color: #666; }
+        .warten-checkbox input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+        .sidebar { position: fixed; right: -500px; top: 0; width: 450px; height: 100vh; background: white; box-shadow: -5px 0 20px rgba(0,0,0,0.2); transition: right 0.3s ease; z-index: 1000; overflow-y: auto; }
+        .sidebar.open { right: 0; }
+        .sidebar-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; position: sticky; top: 0; z-index: 10; }
+        .sidebar-title { font-size: 1.8em; font-weight: bold; margin-bottom: 10px; }
+        .sidebar-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1.5em; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .sidebar-close:hover { background: rgba(255,255,255,0.3); }
+        .sidebar-content { padding: 25px; }
+        .sidebar-section { margin-bottom: 30px; }
+        .sidebar-section-title { font-size: 1.2em; font-weight: bold; color: #333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #eee; }
+        .item-detail { background: white; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+        .item-label { font-weight: 600; color: #333; margin-bottom: 8px; }
+        .item-text { color: #666; font-size: 0.95em; margin-bottom: 8px; }
+        .checkbox-group { display: flex; gap: 15px; margin-top: 8px; }
+        .checkbox-item { display: flex; align-items: center; gap: 5px; font-size: 0.9em; }
+        .checkbox-item input[type="checkbox"] { width: 16px; height: 16px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 10px; }
+        .photo-thumbnail { aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer; position: relative; background: #f0f0f0; }
+        .photo-thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+        .photo-thumbnail:hover img { transform: scale(1.1); }
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; background: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.5em; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1500; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 15px; padding: 30px; max-width: 500px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .modal-header { font-size: 1.5em; font-weight: bold; margin-bottom: 20px; color: #333; }
+        .status-options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+        .status-option { padding: 15px; border: 2px solid #ddd; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: all 0.2s; }
+        .status-option:hover { border-color: #667eea; background: #f8f8ff; }
+        .status-option.selected { border-color: #667eea; background: #f0f0ff; }
+        .status-option-label { font-weight: bold; font-size: 1.1em; }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s; font-size: 0.9em; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5568d3; }
+        .btn-secondary { background: #f0f0f0; color: #333; }
+        .btn-secondary:hover { background: #e0e0e0; }
+        .loading { text-align: center; padding: 50px; color: white; font-size: 1.2em; }
+        .error { background: #fee; color: #c33; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .empty-state { text-align: center; padding: 60px; background: white; border-radius: 15px; color: #999; }
+        .empty-state h2 { color: #666; margin-bottom: 10px; }
+        .delete-modal-content { text-align: center; }
+        .delete-modal-icon { font-size: 4em; margin-bottom: 20px; }
+        .delete-modal-warning { color: #c33; font-weight: bold; margin-bottom: 10px; }
+        .delete-modal-info { color: #666; margin-bottom: 25px; }
+        .btn-danger { background: #c33; color: white; }
+        .btn-danger:hover { background: #a22; }
+        .price { font-weight: 600; color: #4CAF50; }
+        
+        .inspection-category { font-weight: bold; font-size: 1.1em; color: #667eea; margin: 20px 0 12px 0; padding: 8px 0; border-bottom: 2px solid #667eea; }
+        .inspection-item { padding: 12px 0; border-bottom: 1px solid #eee; }
+        .inspection-checkbox-row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+        .inspection-checkbox { width: 20px; height: 20px; cursor: pointer; flex-shrink: 0; }
+        .inspection-pos { color: #666; font-weight: bold; min-width: 30px; flex-shrink: 0; }
+        .inspection-label { flex: 1; color: #333; }
+        .inspection-label.checked { color: #4a4; }
+        .inspection-label.unchecked { color: #999; }
+        .inspection-comment { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 0.9em; margin-left: 40px; }
+        .inspection-remarks { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 0.95em; font-family: inherit; resize: vertical; }
+        
+        .inspection-index { position: sticky; top: 0; background: white; z-index: 5; padding: 15px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .inspection-index-title { font-weight: bold; font-size: 0.9em; color: #667eea; margin-bottom: 10px; }
+        .inspection-index-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .inspection-index-link { padding: 6px 12px; background: #f0f0ff; color: #667eea; border-radius: 6px; font-size: 0.85em; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .inspection-index-link:hover { background: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <div class="main-container" id="main-container">
+        <div class="content">
+            <div class="header">
+                <div class="header-actions">
+                    <div>
+                        <h1>🚴 BikeWorkshop Dashboard</h1>
+                        <p style="color: #666; margin-top: 5px;">Werkstatt-Aufträge Übersicht</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showAPKModal()" style="padding: 12px 24px; font-size: 1em;">
+                        📱 App herunterladen
+                    </button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat"><span class="stat-number" id="total-count">-</span><span class="stat-label">Gesamt</span></div>
+                    <div class="stat"><span class="stat-number" id="offen-count">-</span><span class="stat-label">📋 Nicht begonnen</span></div>
+                    <div class="stat"><span class="stat-number" id="bearbeitung-count">-</span><span class="stat-label">🔧 In Bearbeitung</span></div>
+                    <div class="stat"><span class="stat-number" id="fertig-count">-</span><span class="stat-label">✅ Fertig</span></div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="search" placeholder="🔍 Auftragsnummer suchen...">
+                </div>
+            </div>
+
+            <div id="loading" class="loading">Lade Aufträge...</div>
+            <div id="error" class="error" style="display: none;"></div>
+            <div id="auftraege-container" class="auftraege-grid" style="display: none;"></div>
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <h2>Keine Aufträge gefunden</h2>
+                <p>Es wurden noch keine Aufträge hochgeladen.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title" id="sidebar-title">Auftrag Details</div>
+            <div id="sidebar-status-badge"></div>
+            <button class="sidebar-close" onclick="closeSidebar()">×</button>
+        </div>
+        <div class="sidebar-content" id="sidebar-content"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <img id="lightbox-img" src="" alt="Foto">
+    </div>
+
+    <div id="status-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Status ändern</div>
+            <div id="modal-auftrag-info" style="color: #666; margin-bottom: 20px;"></div>
+            <div class="status-options">
+                <div class="status-option" data-status="NICHT_BEGONNEN"><span class="ampel ampel-rot"></span><span class="status-option-label">📋 Noch nicht begonnen</span></div>
+                <div class="status-option" data-status="IN_BEARBEITUNG"><span class="ampel ampel-gelb"></span><span class="status-option-label">🔧 In Bearbeitung</span></div>
+                <div class="status-option" data-status="FERTIG"><span class="ampel ampel-gruen"></span><span class="status-option-label">✅ Fertig</span></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeStatusModal()">Abbrechen</button>
+                <button class="btn btn-primary" onclick="saveStatus()">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal">
+        <div class="modal-content delete-modal-content">
+            <div class="delete-modal-icon">🗑️</div>
+            <div class="modal-header">Auftrag löschen?</div>
+            <div id="delete-auftrag-info" class="delete-modal-warning"></div>
+            <div class="delete-modal-info">Dieser Vorgang kann nicht rückgängig gemacht werden!<br>Alle Daten und Fotos werden gelöscht.</div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Abbrechen</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Ja, löschen</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="apk-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">📱 BikeWorkshop App herunterladen</div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 10px; display: inline-block; margin-bottom: 20px;">
+                    <div id="qrcode" style="width: 256px; height: 256px;"></div>
+                </div>
+                <p style="color: #666; margin-bottom: 20px;">QR-Code mit dem Tablet scannen oder direkt herunterladen:</p>
+                <a href="/download/app" class="btn btn-primary" style="display: inline-block; text-decoration: none; margin-bottom: 20px;">📥 APK direkt herunterladen</a>
+                <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; margin-top: 20px; text-align: left;">
+                    <strong>⚠️ Installation:</strong>
+                    <ol style="margin: 10px 0 0 20px; padding: 0;">
+                        <li>APK herunterladen</li>
+                        <li>Einstellungen → Sicherheit → "Unbekannte Quellen" erlauben</li>
+                        <li>APK-Datei öffnen und installieren</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeAPKModal()">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let auftraege = [];
+        let currentAuftragInModal = null;
+        let selectedStatus = null;
+        let currentSidebarAuftrag = null;
+        let auftragToDelete = null;
+
+        const INSPECTION_STRUCTURE = [
+            {category: "Durchsicht StVZO", items: [
+                {pos: 1, text: "Rahmen und Gabel auf äußerlich sichtbare Verformungen, Risse und Korrosion prüfen"},
+                {pos: 2, text: "Steuerrohrspiel prüfen ggf. einstellen"},
+                {pos: 3, text: "Lenkerklemmungen prüfen und nachziehen"},
+                {pos: 4, text: "Lenker, Vorbau und Griffe auf festen Sitz (Einstecktiefe) und Verformung prüfen"},
+                {pos: 5, text: "Glocke, Funktion und Befestigung prüfen"},
+                {pos: 6, text: "Sattel/Sattelstütze"},
+                {pos: 7, text: "Sattel und Befestigung (Einstecktiefe) prüfen"}
+            ]},
+            {category: "Laufräder", items: [
+                {pos: 8, text: "Vorder-/Hinterrad, Einbaulage und Befestigung prüfen"},
+                {pos: 9, text: "Reifenzustand, Rundlauf und Druck prüfen"},
+                {pos: 10, text: "Sichtprüfung der Felgen auf Beschädigung und Verschleiß"},
+                {pos: 11, text: "Speichen auf Festigkeit prüfen"}
+            ]},
+            {category: "Antrieb", items: [
+                {pos: 12, text: "Schaltung/Kette"},
+                {pos: 13, text: "Schaltung prüfen ggf. einstellen"},
+                {pos: 14, text: "Kette ölen und spannen / Kette nach Verschleiß kontrollieren"}
+            ]},
+            {category: "Bremsen", items: [
+                {pos: 15, text: "Bremsanlage einschl. Bremshebel auf Funktion und Befestigung prüfen"},
+                {pos: 16, text: "Bremsbeläge/Bremsscheiben prüfen/einstellen/einbremsen"},
+                {pos: 17, text: "Bowdenzüge und Bremsleitungen prüfen"},
+                {pos: 18, text: "Hydraulikbremsen auf Dichtigkeit und Druckpunkt prüfen"}
+            ]},
+            {category: "Lichtanlage", items: [
+                {pos: 19, text: "Funktion Beleuchtung prüfen"},
+                {pos: 20, text: "Reflektoren gemäß StVZO prüfen"},
+                {pos: 21, text: "Seitenläufer Dynamo ausrichten"}
+            ]},
+            {category: "Tretlager", items: [
+                {pos: 22, text: "Tretlager Befestigung prüfen"},
+                {pos: 23, text: "Pedalen Befestigung prüfen"}
+            ]},
+            {category: "", items: [
+                {pos: 24, text: "Probefahrt"}
+            ]}
+        ];
+
+        async function loadAuftraege() {
+            try {
+                const response = await fetch('/list');
+                const data = await response.json();
+                if (data.success) {
+                    auftraege = data.auftraege;
+                    const currentSearch = document.getElementById('search').value;
+                    renderAuftraege(currentSearch);
+                    updateStats();
+                    if (currentSidebarAuftrag) {
+                        const updated = auftraege.find(a => a.auftragsnummer === currentSidebarAuftrag.auftragsnummer);
+                        if (updated) currentSidebarAuftrag = updated;
+                    }
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('auftraege-container').style.display = 'grid';
+                } else {
+                    showError('Fehler beim Laden: ' + data.error);
+                }
+            } catch (error) {
+                showError('Server nicht erreichbar: ' + error.message);
+            }
+        }
+
+        function renderAuftraege(filterText = '') {
+            const container = document.getElementById('auftraege-container');
+            let filtered = auftraege;
+            if (filterText) {
+                filtered = auftraege.filter(a => a.auftragsnummer.toLowerCase().includes(filterText.toLowerCase()));
+            }
+            if (filtered.length === 0) {
+                container.style.display = 'none';
+                document.getElementById('empty-state').style.display = 'block';
+                return;
+            }
+            container.style.display = 'grid';
+            document.getElementById('empty-state').style.display = 'none';
+            container.innerHTML = filtered.map(auftrag => {
+                const ampelClass = auftrag.status === 'FERTIG' ? 'ampel-gruen' : auftrag.status === 'IN_BEARBEITUNG' ? 'ampel-gelb' : 'ampel-rot';
+                const statusText = getStatusText(auftrag.status);
+                return `
+                    <div class="auftrag-card" onclick="openSidebar('${auftrag.auftragsnummer}')">
+                        <div class="auftrag-card-header">
+                            <div class="auftrag-nummer">#${auftrag.auftragsnummer}</div>
+                            <button class="delete-btn" onclick="event.stopPropagation(); deleteAuftrag('${auftrag.auftragsnummer}')" title="Auftrag löschen">🗑️</button>
+                        </div>
+                        <div class="auftrag-date">${new Date(auftrag.timestamp).toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'})}</div>
+                        <div class="status-badge status-${auftrag.status}"><span class="ampel ${ampelClass}"></span>${statusText}</div>
+                        <div class="warten-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" id="warten-${auftrag.auftragsnummer}">
+                            <label for="warten-${auftrag.auftragsnummer}">⏳ Warten auf Teile</label>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function scrollToCategory(categoryId) {
+            const element = document.getElementById(categoryId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function openSidebar(auftragsnummer) {
+            const auftrag = auftraege.find(a => a.auftragsnummer === auftragsnummer);
+            if (!auftrag) return;
+            currentSidebarAuftrag = auftrag;
+            document.getElementById('sidebar-title').textContent = `Auftrag #${auftrag.auftragsnummer}`;
+            const ampelClass = auftrag.status === 'FERTIG' ? 'ampel-gruen' : auftrag.status === 'IN_BEARBEITUNG' ? 'ampel-gelb' : 'ampel-rot';
+            const statusText = getStatusText(auftrag.status);
+            document.getElementById('sidebar-status-badge').innerHTML = `
+                <div class="status-badge status-${auftrag.status}" style="margin-top: 10px;"><span class="ampel ${ampelClass}"></span>${statusText}</div>
+                <button class="btn btn-primary" style="margin-top: 15px;" onclick="changeStatus('${auftrag.auftragsnummer}')">Status ändern</button>
+            `;
+
+            let content = `<div class="sidebar-section"><div class="sidebar-section-title">📋 Informationen</div>
+                <div class="item-text"><strong>Datum:</strong> ${new Date(auftrag.timestamp).toLocaleString('de-DE')}</div>
+                <div class="item-text"><strong>Confidence:</strong> ${(auftrag.confidence * 100).toFixed(1)}%</div></div>`;
+
+            if (auftrag.sections && auftrag.sections.length > 0) {
+                auftrag.sections.forEach(section => {
+                    content += `<div class="sidebar-section"><div class="sidebar-section-title">${section.title}</div>`;
+                    section.items.forEach(item => {
+                        content += `<div class="item-detail"><div class="item-label">${item.label}</div>`;
+                        if (item.additionalText) content += `<div class="item-text">${item.additionalText}</div>`;
+                        if (item.checkboxes && item.checkboxes.length > 0) {
+                            content += `<div class="checkbox-group">`;
+                            item.checkboxes.forEach(cb => {
+                                const checked = cb.isChecked ? 'checked' : '';
+                                const colLabel = cb.associatedColumn || 'Check';
+                                content += `<div class="checkbox-item"><input type="checkbox" ${checked} disabled><span>${colLabel}</span></div>`;
+                            });
+                            content += `</div>`;
+                        }
+                        if (item.photos && item.photos.length > 0) {
+                            content += `<div class="photo-grid">`;
+                            item.photos.forEach(photo => {
+                                const photoUrl = `/uploads/${auftrag.auftragsnummer}/${photo.filepath}`;
+                                content += `<div class="photo-thumbnail" onclick="openLightbox('${photoUrl}')"><img src="${photoUrl}" alt="Foto" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect fill=%22%23ddd%22 width=%22100%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22>📷</text></svg>'"></div>`;
+                            });
+                            content += `</div>`;
+                        }
+                        content += `</div>`;
+                    });
+                    content += `</div>`;
+                });
+            }
+
+            // StVZO INSPEKTION MIT KATEGORIEN UND INDEX
+            if (auftrag.stVZOInspection && auftrag.stVZOInspection.checks) {
+                const checks = auftrag.stVZOInspection.checks;
+                const comments = auftrag.stVZOInspection.comments || [];
+                const remarks = auftrag.stVZOInspection.remarks || '';
+                const checkedCount = checks.filter(c => c === true).length;
+                const totalCount = checks.length;
+                
+                content += `<div class="sidebar-section">
+                    <div class="sidebar-section-title" style="font-size: 1.4em; text-decoration: underline;">
+                        ✅ Durchsicht StVZO 
+                        <span style="color: #667eea; font-size: 0.8em;">(${checkedCount}/${totalCount})</span>
+                    </div>
+                    
+                    <div class="inspection-index">
+                        <div class="inspection-index-title">📑 Schnellnavigation:</div>
+                        <div class="inspection-index-links">`;
+                
+                INSPECTION_STRUCTURE.forEach((cat, idx) => {
+                    if (cat.category) {
+                        content += `<a class="inspection-index-link" onclick="scrollToCategory('cat-${idx}')">${cat.category}</a>`;
+                    }
+                });
+                
+                content += `<a class="inspection-index-link" onclick="scrollToCategory('cat-remarks')">Bemerkungen</a>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 15px;">`;
+                
+                let checkIndex = 0;
+                INSPECTION_STRUCTURE.forEach((category, catIdx) => {
+                    if (category.category) {
+                        content += `<div class="inspection-category" id="cat-${catIdx}">${category.category}</div>`;
+                    }
+                    
+                    category.items.forEach(item => {
+                        const isChecked = checks[checkIndex] || false;
+                        const comment = comments[checkIndex] || '';
+                        const labelClass = isChecked ? 'checked' : 'unchecked';
+                        
+                        content += `<div class="inspection-item">
+                            <div class="inspection-checkbox-row">
+                                <input type="checkbox" class="inspection-checkbox" id="check-${checkIndex}" 
+                                       ${isChecked ? 'checked' : ''} 
+                                       onchange="updateCheck(${checkIndex}, this.checked)">
+                                <span class="inspection-pos">${String(item.pos).padStart(2, '0')}.</span>
+                                <span id="label-${checkIndex}" class="inspection-label ${labelClass}">${item.text}</span>
+                            </div>
+                            <input type="text" class="inspection-comment" id="comment-${checkIndex}" 
+                                   value="${comment}" 
+                                   placeholder="Bemerkung (z.B. 'fehlt', 'defekt')" 
+                                   onchange="updateComment(${checkIndex}, this.value)">
+                        </div>`;
+                        checkIndex++;
+                    });
+                });
+                
+                content += `
+                    <div class="inspection-category" id="cat-remarks" style="margin-top: 25px;">25. Bemerkungen</div>
+                    <textarea class="inspection-remarks" id="inspection-remarks" 
+                              placeholder="Allgemeine Bemerkungen und Fehlerbeschreibungen..."
+                              onchange="updateRemarks(this.value)">${remarks}</textarea>
+                </div>
+                <button class="btn btn-primary" onclick="saveInspection()" style="margin-top: 15px; width: 100%;">💾 Inspektion speichern</button>
+                </div>`;
+            }
+
+            // ARTIKEL
+            if (auftrag.ausgewaehlteArtikel && auftrag.ausgewaehlteArtikel.length > 0) {
+                const gesamtpreis = auftrag.gesamtpreis || auftrag.ausgewaehlteArtikel.reduce((sum, a) => sum + (a.preis * (a.anzahl || 1)), 0);
+                content += `<div class="sidebar-section"><div class="sidebar-section-title">💰 Artikel & Preise <span style="color: #667eea; font-size: 0.9em;">(${auftrag.ausgewaehlteArtikel.length} Pos.)</span></div>
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 15px;">`;
+                auftrag.ausgewaehlteArtikel.forEach(artikel => {
+                    const anzahl = artikel.anzahl || 1;
+                    const summe = artikel.preis * anzahl;
+                    content += `<div style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: start; gap: 15px;">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">${artikel.name}</div>
+                            <div style="color: #999; font-size: 0.85em;">${artikel.kategorie || 'Kategorie unbekannt'}</div>
+                            ${anzahl > 1 ? `<div style="color: #667eea; font-size: 0.85em; margin-top: 4px;">Anzahl: ${anzahl}x</div>` : ''}
+                        </div>
+                        <div style="text-align: right; white-space: nowrap;">
+                            <div style="font-weight: bold; color: #333;">${summe.toFixed(2)} €</div>
+                            ${anzahl > 1 ? `<div style="color: #999; font-size: 0.85em;">(${artikel.preis.toFixed(2)} € / Stk.)</div>` : ''}
+                        </div>
+                    </div>`;
+                });
+                content += `<div style="padding: 15px 0 0 0; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-size: 1.2em; font-weight: bold; color: #333;">Gesamtsumme:</div>
+                    <div style="font-size: 1.4em; font-weight: bold; color: #667eea;">${gesamtpreis.toFixed(2)} €</div>
+                </div></div></div>`;
+            }
+
+            document.getElementById('sidebar-content').innerHTML = content;
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('main-container').classList.add('sidebar-open');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('main-container').classList.remove('sidebar-open');
+            currentSidebarAuftrag = null;
+        }
+
+        function openLightbox(imageUrl) {
+            document.getElementById('lightbox-img').src = imageUrl;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function getStatusText(status) {
+            const map = {'NICHT_BEGONNEN': '📋 Nicht begonnen', 'IN_BEARBEITUNG': '🔧 In Bearbeitung', 'FERTIG': '✅ Fertig'};
+            return map[status] || status;
+        }
+
+        function updateStats() {
+            document.getElementById('total-count').textContent = auftraege.length;
+            document.getElementById('offen-count').textContent = auftraege.filter(a => a.status === 'NICHT_BEGONNEN').length;
+            document.getElementById('bearbeitung-count').textContent = auftraege.filter(a => a.status === 'IN_BEARBEITUNG').length;
+            document.getElementById('fertig-count').textContent = auftraege.filter(a => a.status === 'FERTIG').length;
+        }
+
+        function changeStatus(auftragsnummer) {
+            currentAuftragInModal = auftraege.find(a => a.auftragsnummer === auftragsnummer);
+            if (!currentAuftragInModal) return;
+            selectedStatus = currentAuftragInModal.status;
+            document.getElementById('modal-auftrag-info').textContent = `Auftrag #${currentAuftragInModal.auftragsnummer}`;
+            document.querySelectorAll('.status-option').forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.dataset.status === selectedStatus) opt.classList.add('selected');
+            });
+            document.getElementById('status-modal').classList.add('active');
+        }
+
+        function closeStatusModal() {
+            document.getElementById('status-modal').classList.remove('active');
+            currentAuftragInModal = null;
+            selectedStatus = null;
+        }
+
+        document.querySelectorAll('.status-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.status-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedStatus = this.dataset.status;
+            });
+        });
+
+        async function saveStatus() {
+            if (!currentAuftragInModal || !selectedStatus) return;
+            try {
+                const response = await fetch('/update-status', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({auftragsnummer: currentAuftragInModal.auftragsnummer, status: selectedStatus})
+                });
+                const result = await response.json();
+                if (result.success) {
+                    currentAuftragInModal.status = selectedStatus;
+                    if (currentSidebarAuftrag && currentSidebarAuftrag.auftragsnummer === currentAuftragInModal.auftragsnummer) {
+                        currentSidebarAuftrag.status = selectedStatus;
+                        openSidebar(currentSidebarAuftrag.auftragsnummer);
+                    }
+                    renderAuftraege();
+                    updateStats();
+                    closeStatusModal();
+                    showSuccess('Status erfolgreich geändert!');
+                } else {
+                    alert('Fehler: ' + result.error);
+                }
+            } catch (error) {
+                alert('Fehler beim Speichern: ' + error.message);
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            const div = document.createElement('div');
+            div.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4a4; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 2000;';
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        document.getElementById('search').addEventListener('input', function(e) {
+            renderAuftraege(e.target.value);
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSidebar();
+                closeLightbox();
+                closeStatusModal();
+                closeDeleteModal();
+                closeAPKModal();
+            }
+        });
+
+        function deleteAuftrag(auftragsnummer) {
+            auftragToDelete = auftragsnummer;
+            document.getElementById('delete-auftrag-info').textContent = `Auftrag #${auftragsnummer} wirklich löschen?`;
+            document.getElementById('delete-modal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.remove('active');
+            auftragToDelete = null;
+        }
+
+        async function confirmDelete() {
+            if (!auftragToDelete) return;
+            try {
+                const response = await fetch(`/delete/${auftragToDelete}`, {method: 'DELETE'});
+                const result = await response.json();
+                if (result.success) {
+                    auftraege = auftraege.filter(a => a.auftragsnummer !== auftragToDelete);
+                    if (currentSidebarAuftrag && currentSidebarAuftrag.auftragsnummer === auftragToDelete) closeSidebar();
+                    renderAuftraege();
+                    updateStats();
+                    closeDeleteModal();
+                    showSuccess('Auftrag erfolgreich gelöscht!');
+                } else {
+                    alert('Fehler beim Löschen: ' + result.error);
+                }
+            } catch (error) {
+                alert('Fehler beim Löschen: ' + error.message);
+            }
+        }
+
+        function showAPKModal() {
+            document.getElementById('apk-modal').classList.add('active');
+            document.getElementById('qrcode').innerHTML = '';
+            new QRCode(document.getElementById('qrcode'), {
+                text: window.location.origin + '/download/app',
+                width: 256,
+                height: 256,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function closeAPKModal() {
+            document.getElementById('apk-modal').classList.remove('active');
+        }
+
+        function updateCheck(index, checked) {
+            if (!currentSidebarAuftrag) return;
+            if (!currentSidebarAuftrag.stVZOInspection) currentSidebarAuftrag.stVZOInspection = {checks: [], comments: [], remarks: ''};
+            currentSidebarAuftrag.stVZOInspection.checks[index] = checked;
+            const label = document.getElementById(`label-${index}`);
+            if (label) {
+                label.classList.remove('checked', 'unchecked');
+                label.classList.add(checked ? 'checked' : 'unchecked');
+            }
+        }
+
+        function updateComment(index, comment) {
+            if (!currentSidebarAuftrag) return;
+            if (!currentSidebarAuftrag.stVZOInspection) currentSidebarAuftrag.stVZOInspection = {checks: [], comments: [], remarks: ''};
+            if (!currentSidebarAuftrag.stVZOInspection.comments) currentSidebarAuftrag.stVZOInspection.comments = [];
+            currentSidebarAuftrag.stVZOInspection.comments[index] = comment;
+        }
+
+        function updateRemarks(remarks) {
+            if (!currentSidebarAuftrag) return;
+            if (!currentSidebarAuftrag.stVZOInspection) currentSidebarAuftrag.stVZOInspection = {checks: [], comments: [], remarks: ''};
+            currentSidebarAuftrag.stVZOInspection.remarks = remarks;
+        }
+
+        async function saveInspection() {
+            if (!currentSidebarAuftrag) return;
+            try {
+                const response = await fetch('/update-inspection', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        auftragsnummer: currentSidebarAuftrag.auftragsnummer,
+                        inspection: {
+                            checks: currentSidebarAuftrag.stVZOInspection.checks,
+                            comments: currentSidebarAuftrag.stVZOInspection.comments || [],
+                            remarks: currentSidebarAuftrag.stVZOInspection.remarks || ''
+                        }
+                    })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showSuccess('✅ Inspektion gespeichert!');
+                    const auftrag = auftraege.find(a => a.auftragsnummer === currentSidebarAuftrag.auftragsnummer);
+                    if (auftrag) auftrag.stVZOInspection = currentSidebarAuftrag.stVZOInspection;
+                } else {
+                    alert('❌ Fehler: ' + result.error);
+                }
+            } catch (error) {
+                alert('❌ Fehler beim Speichern: ' + error.message);
+            }
+        }
+
+        loadAuftraege();
+        setInterval(loadAuftraege, 3000);
+    </script>
+</body>
+</html>
